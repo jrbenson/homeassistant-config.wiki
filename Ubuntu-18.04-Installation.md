@@ -1,5 +1,8 @@
-# Setup Home Assistant with Z-Wave for Ubuntu 18.04
-From a clean install first update and upgrade via apt:
+This guide does a step-by-step walkthrough for installing Home Assistant on Ubuntu 18.04 Bionic Beaver. It is very similar to the advanced install guide provided on the Home Assistant site with a few tweaks added here and there for efficiency and to combine steps like the service install that are captured across other guides.
+
+## Installation
+
+From a clean install of Ubuntu 18.04 first update and upgrade via apt:
 ```bash
 sudo apt update
 sudo apt upgrade -y
@@ -9,7 +12,7 @@ Install dependencies for Home Assistant:
 sudo apt install python3 python3-venv python3-pip -y
 ```
 
-Install dependencies for Z-Wave setup:
+Install dependencies for Z-Wave setup. Both libpython3.6-dev and python3.6-dev should be installed already, but just in case:
 ```bash
 sudo apt install libudev-dev libpython3.6-dev python3.6-dev -y
 ```
@@ -88,13 +91,8 @@ sudo systemctl status home-assistant@homeassistant
 
 Restart the system and confirm that service is correctly loaded automatically.
 
-# Home Assistant Restart
-The web client can restart the server, but it always throws an error and sometimes doesn't work. This will generally always work:
-```bash
-sudo systemctl restart home-assistant@homeassistant
-```
 
-# Home Assistant Upgrade
+## Upgrading
 To upgrade assume the homeassistant user and virtual environment and use pip to upgrade:
 ```bash
 sudo -u homeassistant -H -s
@@ -102,20 +100,8 @@ source /srv/homeassistant/bin/activate
 pip3 install --upgrade homeassistant
 ```
 
-# USPS Component
-Install Chrome. Extract ChromeDriver latest version into usr\bin. Set owner to root and make it executable:
+## Restarting
+The web client can restart the server, but it always throws an error and sometimes doesn't work. This will generally always work:
 ```bash
-sudo chown root:root /usr/bin/chromedriver
-sudo chmod +x /usr/bin/chromedriver
-```
-
-# Amcrest Cameras
-Install ffmpeg:
-```bash
-sudo apt install ffmpeg -y
-```
-Add ffmpeg to configuration:
-```bash
-ffmpeg:
-  ffmpeg_bin: /usr/bin/ffmpeg
+sudo systemctl restart home-assistant@homeassistant
 ```
