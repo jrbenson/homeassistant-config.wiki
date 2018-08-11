@@ -1,1 +1,1 @@
-Welcome to the homeassistant-config wiki!
+This wiki contains information about the equipment I have purchased and configured for use with my Home Assistant install. The pages evaluate the equipment and provide any information about their installation requirements or quirks.
