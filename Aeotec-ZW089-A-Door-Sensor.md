@@ -1,4 +1,0 @@
-The Aeotec Gen5 recessed door sensor is a nice hidden way to have a door open sensor. Definitely more subtle than the typical sensor though it does have a more complicated install. The main challenge is making sure the holes drilled for the two parts line up and also making sure the sensor part is not encased in a metal door.
-
-## Setup
-In order to use this sensor you have to change it from BASIC_SET reporting to a BINARY_SENSOR. To do that you have to change configuration parameter 121 from 0x100 to 0x010. Home assistant provides a nice UI for doing this. Since this is a battery operated sensor you need to spam the activation button when sending the command so that it will be listening.
