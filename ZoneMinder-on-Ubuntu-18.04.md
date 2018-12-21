@@ -22,7 +22,7 @@ sudo gedit /etc/mysql/my.cnf
 
 Restart the MySQL server.
 ```bash
-systemctl restart mysql
+sudo systemctl restart mysql
 ```
 
 Create the ZoneMinder MySQL database.
@@ -43,15 +43,29 @@ sudo a2enmod rewrite
 sudo chown -R www-data:www-data /usr/share/zoneminder/
 ```
 
+Set timezone in PHP configuration file in the [Date] section (line 939) with the correct timezone.
+```bash
+sudo gedit /etc/php/7.2/apache2/php.ini
+```
+List of US timezones:
+* Eastern - America/New_York
+* Central - America/Chicago
+* Mountain - America/Denver
+* Mountain no DST - America/Phoenix
+* Pacific - America/Los_Angeles
+* Alaska - America/Anchorage
+* Hawaii - America/Adak
+* Hawaii no DST - Pacific/Honolulu
+
 Enable and start the zoneminder service.
 ```bash
 sudo systemctl enable zoneminder
 sudo service zoneminder start
 ```
 
-Set timezone in PHP configuration file in the [Date] section (line 939) with the correct timezone.
+Restart the Apache2 server.
 ```bash
-gedit /etc/php/7.2/apache2/php.ini
+sudo service apache2 reload
 ```
 
-
+Confirm ZoneMinder is running on http://localhost/zm/
