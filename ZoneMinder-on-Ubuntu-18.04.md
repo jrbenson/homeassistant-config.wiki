@@ -69,3 +69,46 @@ sudo service apache2 reload
 ```
 
 Confirm ZoneMinder is running on http://localhost/zm/
+
+## Dedicated Disk
+
+Create a partition and format a drive if one doesn't exist already.
+
+To create a permanent mounting add ```/dev/sdb1     /storage      ext4      defaults  0   0``` to the ```/etc/fstab``` file.
+```bash
+sudo gedit /etc/fstab
+```
+
+Create folders for ZoneMinder content.
+```bash
+sudo mkdir /storage/zm
+sudo mkdir /storage/zm/events
+sudo mkdir /storage/zm/images
+```
+
+```bash
+sudo chown -R root:www-data /storage/zm/events
+sudo chown -R root:www-data /storage/zm/images
+```
+
+Create a new config file for ZoneMinder.
+```bash
+sudo gedit /etc/zm/conf.d/storage.conf
+```
+
+Include these lines in the configuration file:
+```bash
+ZM_DIR_EVENTS=/storage/zm/events
+ZM_DIR_IMAGES=/storage/zm/images
+```
+
+Restart ZoneMinder.
+```bash
+sudo systemctl stop zoneminder
+sudo systemctl start zoneminder
+```
+
+## References
+https://bkjaya.wordpress.com/2018/05/22/how-to-install-zoneminder-v1-31-44-on-ubuntu-18-04-lts/
+https://zoneminder.readthedocs.io/en/stable/installationguide/ubuntu.html
+https://zoneminder.readthedocs.io/en/latest/installationguide/dedicateddrive.html
