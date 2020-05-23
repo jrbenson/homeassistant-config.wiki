@@ -108,6 +108,18 @@ sudo systemctl stop zoneminder
 sudo systemctl start zoneminder
 ```
 
+## Uninstallation
+```bash
+sudo su
+service zoneminder stop
+apt remove zoneminder
+apt purge zoneminder
+apt autoremove
+mysql -u root -p
+mysql> DROP DATABASE zm;
+mysql> \q
+```
+
 ## References
 https://bkjaya.wordpress.com/2018/05/22/how-to-install-zoneminder-v1-31-44-on-ubuntu-18-04-lts/
 https://zoneminder.readthedocs.io/en/stable/installationguide/ubuntu.html
