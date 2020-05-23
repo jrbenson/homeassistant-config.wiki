@@ -38,7 +38,7 @@ sudo chown homeassistant:homeassistant /srv/homeassistant
 Assume the homeassistant user account:
 ```bash
 sudo -u homeassistant -H -s
-```
+```e
 
 Create the virtual environment and activate it:
 ```bash
@@ -46,7 +46,7 @@ python3 -m venv /srv/homeassistant
 source /srv/homeassistant/bin/activate
 ```
 
-Change to the virtual environment dirctory:
+Change to the virtual environment directory:
 ```bash
 cd /srv/homeassistant
 ```
@@ -98,6 +98,34 @@ To upgrade assume the homeassistant user and virtual environment and use pip to 
 sudo -u homeassistant -H -s
 source /srv/homeassistant/bin/activate
 pip3 install --upgrade homeassistant
+```
+
+## Upgrade Python Version
+Install desired version of python first.
+```bash
+sudo apt install python3.7
+sudo apt install python3.7-dev
+sudo apt install python3.7-venv
+
+systemctl stop home-assistant@homeassistant
+
+cd /srv
+mv homeassistant homeassistant_old
+mkdir homeassistant
+chown homeassistant:homeassistant homeassistant
+
+sudo -u homeassistant -H -s
+cd /srv/homeassistant
+python3.7 -m venv .
+
+source bin/activate
+
+pip install --upgrade pip
+python3.7 -m pip install mysqlclient
+python3.7 -m pip install homeassistant
+pip install home-assistant-frontend
+
+exit
 ```
 
 ## Restarting
