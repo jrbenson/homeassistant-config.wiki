@@ -103,9 +103,9 @@ pip3 install --upgrade homeassistant
 ## Upgrade Python Version
 Install desired version of python first.
 ```bash
-sudo apt install python3.7
-sudo apt install python3.7-dev
-sudo apt install python3.7-venv
+sudo apt install python3.9
+sudo apt install python3.9-dev
+sudo apt install python3.9-venv
 
 systemctl stop home-assistant@homeassistant
 
@@ -116,13 +116,13 @@ sudo chown homeassistant:homeassistant homeassistant
 
 sudo -u homeassistant -H -s
 cd /srv/homeassistant
-python3.7 -m venv .
+python3.9 -m venv .
 
 source bin/activate
 
 pip install --upgrade pip
-python3.7 -m pip install mysqlclient
-python3.7 -m pip install homeassistant
+python3.9 -m pip install mysqlclient
+python3.9 -m pip install homeassistant
 pip install home-assistant-frontend
 
 exit
