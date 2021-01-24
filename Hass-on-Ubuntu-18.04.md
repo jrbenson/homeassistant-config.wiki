@@ -110,9 +110,9 @@ sudo apt install python3.7-venv
 systemctl stop home-assistant@homeassistant
 
 cd /srv
-mv homeassistant homeassistant_old
-mkdir homeassistant
-chown homeassistant:homeassistant homeassistant
+sudo mv homeassistant homeassistant_old
+sudo mkdir homeassistant
+sudo chown homeassistant:homeassistant homeassistant
 
 sudo -u homeassistant -H -s
 cd /srv/homeassistant
@@ -126,6 +126,15 @@ python3.7 -m pip install homeassistant
 pip install home-assistant-frontend
 
 exit
+```
+
+If mysqlclient doesn't install correctly install the underlying dev libs first:
+```
+sudo apt install libmysqlclient-dev
+sudo apt-get install python3.6-dev 
+sudo apt-get install mysql-client
+sudo apt-get install libsqlclient-dev
+sudo apt-get install libssl-dev
 ```
 
 ## Restarting
