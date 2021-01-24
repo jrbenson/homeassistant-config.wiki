@@ -131,7 +131,6 @@ exit
 If mysqlclient doesn't install correctly install the underlying dev libs first:
 ```
 sudo apt install libmysqlclient-dev
-sudo apt-get install python3.6-dev 
 sudo apt-get install mysql-client
 sudo apt-get install libsqlclient-dev
 sudo apt-get install libssl-dev
